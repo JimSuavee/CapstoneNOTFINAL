@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.capstone.controller.AdminDashboardController"
+            style="-fx-background-color: #0E0F11;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10"
+              style="-fx-background-color: #111214;
+                     -fx-padding: 14 24;
+                     -fx-border-color: rgba(255,255,255,0.07);
+                     -fx-border-width: 0 0 0.5 0;">
+
+            <Region style="-fx-background-color: #6EE7B7;
+                           -fx-background-radius: 50;
+                           -fx-min-width: 8;
+                           -fx-min-height: 8;"/>
+            <Label text="CoreStock"
+                   style="-fx-font-size: 17px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #F5F4F0;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="v1.0"
+                   style="-fx-text-fill: #4A5568;
+                          -fx-font-size: 11px;"/>
+            <Label text="·"
+                   style="-fx-text-fill: #4A5568;"/>
+            <Label fx:id="welcomeLabel"
+                   text="ADMIN"
+                   style="-fx-text-fill: #F5F4F0;
+                          -fx-font-size: 11px;
+                          -fx-font-weight: bold;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #E53E3E;
+                           -fx-font-size: 11px;
+                           -fx-padding: 6 12;
+                           -fx-border-color: #E53E3E;
+                           -fx-border-radius: 4;
+                           -fx-background-radius: 4;
+                           -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="4" prefWidth="190"
+              style="-fx-background-color: #111214;
+                     -fx-padding: 24 12;
+                     -fx-border-color: rgba(255,255,255,0.07);
+                     -fx-border-width: 0 0.5 0 0;">
+
+            <Label text="NAVIGATION"
+                   style="-fx-text-fill: #4A5568;
+                          -fx-font-size: 10px;
+                          -fx-font-weight: bold;
+                          -fx-padding: 0 0 8 8;"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-color: rgba(110,231,183,0.1);
+                         -fx-background-radius: 6;
+                         -fx-padding: 10 12;
+                         -fx-cursor: hand;">
+                <Region style="-fx-background-color: #6EE7B7;
+                               -fx-background-radius: 50;
+                               -fx-min-width: 8;
+                               -fx-min-height: 8;"/>
+                <Label text="Products" onMouseClicked="#showProducts"
+                       style="-fx-text-fill: #6EE7B7;
+                              -fx-font-size: 13px;
+                              -fx-cursor: hand;"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-radius: 6;
+                         -fx-padding: 10 12;
+                         -fx-cursor: hand;"
+                  onMouseClicked="#openAddProduct">
+                <Region style="-fx-background-color: #4A5568;
+                               -fx-background-radius: 50;
+                               -fx-min-width: 8;
+                               -fx-min-height: 8;"/>
+                <Label text="Add Product"
+                       style="-fx-text-fill: #8892A4;
+                              -fx-font-size: 13px;
+                              -fx-cursor: hand;"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-radius: 6;
+                         -fx-padding: 10 12;
+                         -fx-cursor: hand;"
+                  onMouseClicked="#showCategories">
+                <Region style="-fx-background-color: #4A5568;
+                               -fx-background-radius: 50;
+                               -fx-min-width: 8;
+                               -fx-min-height: 8;"/>
+                <Label text="Categories"
+                       style="-fx-text-fill: #8892A4;
+                              -fx-font-size: 13px;
+                              -fx-cursor: hand;"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-radius: 6;
+                         -fx-padding: 10 12;
+                         -fx-cursor: hand;"
+                  onMouseClicked="#showSuppliers">
+                <Region style="-fx-background-color: #4A5568;
+                               -fx-background-radius: 50;
+                               -fx-min-width: 8;
+                               -fx-min-height: 8;"/>
+                <Label text="Suppliers"
+                       style="-fx-text-fill: #8892A4;
+                              -fx-font-size: 13px;
+                              -fx-cursor: hand;"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-radius: 6;
+                         -fx-padding: 10 12;
+                         -fx-cursor: hand;"
+                  onMouseClicked="#showReports">
+                <Region style="-fx-background-color: #4A5568;
+                               -fx-background-radius: 50;
+                               -fx-min-width: 8;
+                               -fx-min-height: 8;"/>
+                <Label text="Reports"
+                       style="-fx-text-fill: #8892A4;
+                              -fx-font-size: 13px;
+                              -fx-cursor: hand;"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-radius: 6;
+                         -fx-padding: 10 12;
+                         -fx-cursor: hand;"
+                  onMouseClicked="#showUsers">
+                <Region style="-fx-background-color: #4A5568;
+                               -fx-background-radius: 50;
+                               -fx-min-width: 8;
+                               -fx-min-height: 8;"/>
+                <Label text="Manage Users"
+                       style="-fx-text-fill: #8892A4;
+                              -fx-font-size: 13px;
+                              -fx-cursor: hand;"/>
+            </HBox>
+
+        </VBox>
+    </left>
+
+    <!-- CENTER: Main Content -->
+    <center>
+        <VBox spacing="20"
+              style="-fx-padding: 28; -fx-background-color: #0E0F11;">
+
+            <!-- Page Header -->
+            <VBox spacing="4">
+                <Label text="ADMIN PANEL"
+                       style="-fx-text-fill: #4A5568;
+                              -fx-font-size: 10px;
+                              -fx-font-weight: bold;"/>
+                <Label text="Products"
+                       style="-fx-text-fill: #F5F4F0;
+                              -fx-font-size: 22px;
+                              -fx-font-weight: bold;"/>
+            </VBox>
+
+            <HBox spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #111214;
+                             -fx-padding: 20;
+                             -fx-background-radius: 8;
+                             -fx-border-color: rgba(255,255,255,0.05);
+                             -fx-border-radius: 8;">
+                    <Label text="TOTAL SKUs"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <Label fx:id="totalProductsLabel"
+                           text="0"
+                           style="-fx-text-fill: #F5F4F0;
+                                  -fx-font-size: 28px;
+                                  -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #111214;
+                             -fx-padding: 20;
+                             -fx-background-radius: 8;
+                             -fx-border-color: rgba(255,255,255,0.05);
+                             -fx-border-radius: 8;">
+                    <Label text="LOW STOCK"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <Label fx:id="lowStockLabel"
+                           text="0"
+                           style="-fx-text-fill: #ED8936;
+                                  -fx-font-size: 28px;
+                                  -fx-font-weight: bold;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #111214;
+                             -fx-padding: 20;
+                             -fx-background-radius: 8;
+                             -fx-border-color: rgba(255,255,255,0.05);
+                             -fx-border-radius: 8;">
+                    <Label text="ROLE"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <Label fx:id="roleLabel"
+                           text="Admin"
+                           style="-fx-text-fill: #6EE7B7;
+                                  -fx-font-size: 28px;
+                                  -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Search Bar -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField"
+                           promptText="Search products..."
+                           prefWidth="320"
+                           onKeyReleased="#handleSearch"
+                           style="-fx-background-color: #111214;
+                                  -fx-text-fill: #F5F4F0;
+                                  -fx-prompt-text-fill: #4A5568;
+                                  -fx-border-color: rgba(255,255,255,0.07);
+                                  -fx-border-radius: 6;
+                                  -fx-background-radius: 6;
+                                  -fx-padding: 10 14;
+                                  -fx-font-size: 12px;"/>
+            </HBox>
+
+            <!-- Products Table -->
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: #111214;
+                              -fx-border-color: rgba(255,255,255,0.05);
+                              -fx-border-radius: 8;">
+                <columns>
+                    <TableColumn fx:id="colId"       text="ID"        prefWidth="55"/>
+                    <TableColumn fx:id="colName"     text="Name"      prefWidth="200"/>
+                    <TableColumn fx:id="colCategory" text="Category"  prefWidth="130"/>
+                    <TableColumn fx:id="colSupplier" text="Supplier"  prefWidth="130"/>
+                    <TableColumn fx:id="colPrice"    text="Price"     prefWidth="100"/>
+                    <TableColumn fx:id="colQty"      text="Qty"       prefWidth="70"/>
+                    <TableColumn fx:id="colActions"  text="Actions"   prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="+ Add" onAction="#openAddProduct"
+                        style="-fx-background-color: #6EE7B7;
+                               -fx-text-fill: #0E0F11;
+                               -fx-font-weight: bold;
+                               -fx-padding: 10 20;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+                <Button text="Edit" onAction="#handleEdit"
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: #F5F4F0;
+                               -fx-padding: 10 20;
+                               -fx-border-color: rgba(255,255,255,0.1);
+                               -fx-border-radius: 6;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+                <Label fx:id="statusLabel"
+                       text="Selected Stock: --"
+                       style="-fx-text-fill: #4A5568;
+                              -fx-font-size: 12px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Delete" onAction="#handleDelete"
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: #E53E3E;
+                               -fx-padding: 10 20;
+                               -fx-border-color: #E53E3E;
+                               -fx-border-radius: 6;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.capstone.controller.ManageUsersController"
+            style="-fx-background-color: #0E0F11;"
+            prefWidth="900" prefHeight="620">
+
+    <!-- TOP: Header -->
+    <top>
+        <VBox style="-fx-background-color: #111214;
+                     -fx-padding: 20 24 16 24;
+                     -fx-border-color: rgba(255,255,255,0.07);
+                     -fx-border-width: 0 0 0.5 0;">
+            <Label text="ADMIN PANEL"
+                   style="-fx-text-fill: #4A5568;
+                          -fx-font-size: 10px;
+                          -fx-font-weight: bold;"/>
+            <Label text="Manage Users"
+                   style="-fx-text-fill: #F5F4F0;
+                          -fx-font-size: 22px;
+                          -fx-font-weight: bold;"/>
+            <Label fx:id="statusLabel"
+                   text="Loading..."
+                   style="-fx-text-fill: #4A5568;
+                          -fx-font-size: 11px;"/>
+        </VBox>
+    </top>
+
+    <!-- CENTER: Split — Table left, Form right -->
+    <center>
+        <HBox spacing="0"
+              style="-fx-background-color: #0E0F11; -fx-padding: 20;">
+
+            <!-- LEFT: Users Table -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="ALL USERS"
+                       style="-fx-text-fill: #4A5568;
+                              -fx-font-size: 10px;
+                              -fx-font-weight: bold;"/>
+
+                <TableView fx:id="userTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #111214;
+                                  -fx-border-color: rgba(255,255,255,0.05);
+                                  -fx-border-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="colId"
+                                     text="ID"
+                                     prefWidth="50"/>
+                        <TableColumn fx:id="colUsername"
+                                     text="Username"
+                                     prefWidth="140"/>
+                        <TableColumn fx:id="colFullName"
+                                     text="Full Name"
+                                     prefWidth="180"/>
+                        <TableColumn fx:id="colRole"
+                                     text="Role"
+                                     prefWidth="80"/>
+                    </columns>
+                </TableView>
+
+                <!-- Table action buttons -->
+                <HBox spacing="10">
+                    <Button text="Deactivate Selected"
+                            onAction="#handleDeactivate"
+                            style="-fx-background-color: transparent;
+                                   -fx-text-fill: #E53E3E;
+                                   -fx-padding: 8 16;
+                                   -fx-border-color: #E53E3E;
+                                   -fx-border-radius: 4;
+                                   -fx-background-radius: 4;
+                                   -fx-cursor: hand;"/>
+                    <Button text="Refresh"
+                            onAction="#handleRefresh"
+                            style="-fx-background-color: transparent;
+                                   -fx-text-fill: #4A5568;
+                                   -fx-padding: 8 16;
+                                   -fx-border-color: rgba(255,255,255,0.1);
+                                   -fx-border-radius: 4;
+                                   -fx-background-radius: 4;
+                                   -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Divider -->
+            <Separator orientation="VERTICAL"
+                       style="-fx-padding: 0 20;"/>
+
+            <!-- RIGHT: Add/Edit Form -->
+            <VBox spacing="16" prefWidth="280"
+                  style="-fx-padding: 0 0 0 20;">
+
+                <Label fx:id="formTitleLabel"
+                       text="Add New User"
+                       style="-fx-text-fill: #F5F4F0;
+                              -fx-font-size: 15px;
+                              -fx-font-weight: bold;"/>
+
+                <!-- Full Name -->
+                <VBox spacing="6">
+                    <Label text="FULL NAME"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <TextField fx:id="fullNameField"
+                               promptText="Enter full name"
+                               style="-fx-background-color: #111214;
+                                      -fx-text-fill: #F5F4F0;
+                                      -fx-prompt-text-fill: #4A5568;
+                                      -fx-border-color: rgba(255,255,255,0.07);
+                                      -fx-border-radius: 6;
+                                      -fx-background-radius: 6;
+                                      -fx-padding: 10 14;"/>
+                </VBox>
+
+                <!-- Username -->
+                <VBox spacing="6">
+                    <Label text="USERNAME"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <TextField fx:id="usernameField"
+                               promptText="Enter username"
+                               style="-fx-background-color: #111214;
+                                      -fx-text-fill: #F5F4F0;
+                                      -fx-prompt-text-fill: #4A5568;
+                                      -fx-border-color: rgba(255,255,255,0.07);
+                                      -fx-border-radius: 6;
+                                      -fx-background-radius: 6;
+                                      -fx-padding: 10 14;"/>
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="6">
+                    <Label text="PASSWORD"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <PasswordField fx:id="passwordField"
+                                   promptText="Enter password (leave blank to keep)"
+                                   style="-fx-background-color: #111214;
+                                          -fx-text-fill: #F5F4F0;
+                                          -fx-prompt-text-fill: #4A5568;
+                                          -fx-border-color: rgba(255,255,255,0.07);
+                                          -fx-border-radius: 6;
+                                          -fx-background-radius: 6;
+                                          -fx-padding: 10 14;"/>
+                </VBox>
+
+                <!-- Role -->
+                <VBox spacing="6">
+                    <Label text="ROLE"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <ComboBox fx:id="roleCombo"
+                              prefWidth="Infinity"
+                              style="-fx-background-color: #111214;
+                                     -fx-border-color: rgba(255,255,255,0.07);
+                                     -fx-border-radius: 6;
+                                     -fx-background-radius: 6;"/>
+                </VBox>
+
+                <!-- Error -->
+                <Label fx:id="errorLabel"
+                       text=""
+                       wrapText="true"
+                       style="-fx-text-fill: #E53E3E;
+                              -fx-font-size: 11px;"/>
+
+                <!-- Buttons -->
+                <VBox spacing="8">
+                    <Button text="Save"
+                            onAction="#handleSave"
+                            prefWidth="Infinity"
+                            style="-fx-background-color: #6EE7B7;
+                                   -fx-text-fill: #0E0F11;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 12;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;"/>
+                    <Button text="Clear"
+                            onAction="#handleClear"
+                            prefWidth="Infinity"
+                            style="-fx-background-color: transparent;
+                                   -fx-text-fill: #4A5568;
+                                   -fx-padding: 8;
+                                   -fx-border-color: rgba(255,255,255,0.07);
+                                   -fx-border-radius: 6;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

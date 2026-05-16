@@ -14,7 +14,7 @@ public class DBConnection {
     private Connection connection;
 
     private final String url =
-            "jdbc:mysql://127.0.0.1:3306/inventory_db" +
+            "jdbc:mysql://127.0.0.1:3307/inventory_db" +
             "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Manila";
     private final String username = "root";
     private final String password = "";

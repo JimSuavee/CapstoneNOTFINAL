@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.capstone.controller.RecordSaleController"
+            style="-fx-background-color: #0E0F11;"
+            prefWidth="1000" prefHeight="680">
+
+    <!-- TOP: Header -->
+    <top>
+        <VBox style="-fx-background-color: #111214;
+                     -fx-padding: 20 24 16 24;
+                     -fx-border-color: rgba(255,255,255,0.07);
+                     -fx-border-width: 0 0 0.5 0;">
+            <Label text="SALES"
+                   style="-fx-text-fill: #4A5568;
+                          -fx-font-size: 10px;
+                          -fx-font-weight: bold;"/>
+            <Label text="Record Sale"
+                   style="-fx-text-fill: #F5F4F0;
+                          -fx-font-size: 22px;
+                          -fx-font-weight: bold;"/>
+            <Label fx:id="statusLabel"
+                   text="Select a product and enter quantity"
+                   style="-fx-text-fill: #4A5568;
+                          -fx-font-size: 11px;"/>
+        </VBox>
+    </top>
+
+    <!-- CENTER: Split layout -->
+    <center>
+        <HBox spacing="16"
+              style="-fx-background-color: #0E0F11; -fx-padding: 20;">
+
+            <!-- LEFT: Product Selection -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="SELECT PRODUCT"
+                       style="-fx-text-fill: #4A5568;
+                              -fx-font-size: 10px;
+                              -fx-font-weight: bold;"/>
+
+                <!-- Products Table -->
+                <TableView fx:id="productTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #111214;
+                                  -fx-border-color: rgba(255,255,255,0.05);
+                                  -fx-border-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="colProductId"
+                                     text="ID"
+                                     prefWidth="45"/>
+                        <TableColumn fx:id="colProductName"
+                                     text="Product"
+                                     prefWidth="180"/>
+                        <TableColumn fx:id="colCategory"
+                                     text="Category"
+                                     prefWidth="110"/>
+                        <TableColumn fx:id="colStock"
+                                     text="Stock"
+                                     prefWidth="70"/>
+                        <TableColumn fx:id="colPrice"
+                                     text="Price (₱)"
+                                     prefWidth="90"/>
+                    </columns>
+                </TableView>
+
+                <!-- Selected product info -->
+                <Label fx:id="selectedProductLabel"
+                       text="No product selected"
+                       style="-fx-text-fill: #6EE7B7;
+                              -fx-font-size: 12px;"/>
+
+                <!-- Quantity input -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="QTY:"
+                           style="-fx-text-fill: #F5F4F0;
+                                  -fx-font-size: 13px;"/>
+                    <TextField fx:id="quantityField"
+                               promptText="0"
+                               prefWidth="80"
+                               style="-fx-background-color: #111214;
+                                      -fx-text-fill: #F5F4F0;
+                                      -fx-prompt-text-fill: #4A5568;
+                                      -fx-border-color: rgba(255,255,255,0.07);
+                                      -fx-border-radius: 6;
+                                      -fx-background-radius: 6;
+                                      -fx-padding: 8 12;"/>
+                    <Button text="+ Add to Cart"
+                            onAction="#handleAddToCart"
+                            style="-fx-background-color: #6EE7B7;
+                                   -fx-text-fill: #0E0F11;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 8 16;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;"/>
+                </HBox>
+
+                <!-- Error label -->
+                <Label fx:id="errorLabel"
+                       text=""
+                       style="-fx-text-fill: #E53E3E;
+                              -fx-font-size: 11px;"/>
+            </VBox>
+
+            <!-- Divider -->
+            <Separator orientation="VERTICAL"/>
+
+            <!-- RIGHT: Cart + Confirm -->
+            <VBox spacing="12" prefWidth="340">
+
+                <Label text="CART"
+                       style="-fx-text-fill: #4A5568;
+                              -fx-font-size: 10px;
+                              -fx-font-weight: bold;"/>
+
+                <!-- Cart Table -->
+                <TableView fx:id="cartTable" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #111214;
+                                  -fx-border-color: rgba(255,255,255,0.05);
+                                  -fx-border-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="colCartName"
+                                     text="Product"
+                                     prefWidth="120"/>
+                        <TableColumn fx:id="colCartQty"
+                                     text="Qty"
+                                     prefWidth="45"/>
+                        <TableColumn fx:id="colCartPrice"
+                                     text="Price"
+                                     prefWidth="70"/>
+                        <TableColumn fx:id="colCartSubtotal"
+                                     text="Subtotal"
+                                     prefWidth="80"/>
+                    </columns>
+                </TableView>
+
+                <!-- Remove from cart -->
+                <Button text="Remove Selected"
+                        onAction="#handleRemoveFromCart"
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: #E53E3E;
+                               -fx-padding: 6 12;
+                               -fx-border-color: #E53E3E;
+                               -fx-border-radius: 4;
+                               -fx-background-radius: 4;
+                               -fx-cursor: hand;"/>
+
+                <!-- Notes -->
+                <VBox spacing="6">
+                    <Label text="NOTES (optional)"
+                           style="-fx-text-fill: #4A5568;
+                                  -fx-font-size: 10px;
+                                  -fx-font-weight: bold;"/>
+                    <TextArea fx:id="notesArea"
+                              promptText="Add notes..."
+                              prefHeight="60"
+                              style="-fx-background-color: #111214;
+                                     -fx-text-fill: #F5F4F0;
+                                     -fx-prompt-text-fill: #4A5568;
+                                     -fx-border-color: rgba(255,255,255,0.07);
+                                     -fx-border-radius: 6;
+                                     -fx-background-radius: 6;"/>
+                </VBox>
+
+                <!-- Total -->
+                <Label fx:id="totalLabel"
+                       text="Total: ₱0.00"
+                       style="-fx-text-fill: #6EE7B7;
+                              -fx-font-size: 20px;
+                              -fx-font-weight: bold;"/>
+
+                <!-- Action Buttons -->
+                <VBox spacing="8">
+                    <Button text="Confirm Sale"
+                            onAction="#handleConfirmSale"
+                            prefWidth="Infinity"
+                            style="-fx-background-color: #6EE7B7;
+                                   -fx-text-fill: #0E0F11;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 12;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;"/>
+                    <Button text="Clear Cart"
+                            onAction="#handleClearCart"
+                            prefWidth="Infinity"
+                            style="-fx-background-color: transparent;
+                                   -fx-text-fill: #4A5568;
+                                   -fx-padding: 8;
+                                   -fx-border-color: rgba(255,255,255,0.07);
+                                   -fx-border-radius: 6;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;"/>
+                    <Button text="Cancel"
+                            onAction="#handleCancel"
+                            prefWidth="Infinity"
+                            style="-fx-background-color: transparent;
+                                   -fx-text-fill: #E53E3E;
+                                   -fx-padding: 8;
+                                   -fx-border-color: rgba(255,255,255,0.07);
+                                   -fx-border-radius: 6;
+                                   -fx-background-radius: 6;
+                                   -fx-cursor: hand;"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

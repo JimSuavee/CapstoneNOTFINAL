@@ -13,7 +13,7 @@ public class MainApplication extends Application {
         FXMLLoader loader =
                 new FXMLLoader(
                         MainApplication.class.getResource(
-                                "hello-view.fxml"
+                                "login-view.fxml"
                         )
                 );
 
